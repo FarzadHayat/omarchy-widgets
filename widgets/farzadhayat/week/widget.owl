@@ -2,7 +2,7 @@ widget "week" {
   size: 6x9
   minSize: 4x6
   padding: 10
-  meta { owl: 18; description: "Your week: a week strip, the day as a fitted timeline, now and next, and an agenda. Works from the phone's calendars; sign in to Google for Tasks and past events."; version: "1.1"; license: "MIT"; category: "productivity" }
+  meta { owl: 18; description: "Your week: a week strip, the day as a fitted timeline, now and next, and an agenda. Works from the phone's calendars; sign in to Google for Tasks and past events."; version: "1.2"; license: "MIT"; category: "productivity" }
 
   // Two ways to get events:
   //  - the phone's calendars (android.calendar): no setup, no Linux, the next 14 days;
@@ -189,7 +189,7 @@ widget "week" {
   let cur = find(upcoming, e => e.s <= now)
   let nxt = find(upcoming, e => e.s > now)
   let ne = cur ?? nxt
-  let neSub = cur != null ? "ends in ${fmtDuration(cur.e - now)}" + (nxt != null && nxt.s < today + 86400 ? " · then ${fmtTime(nxt.s, 'HH:mm')}" : "") : nxt == null ? "" : nxt.s < today + 86400 ? "in ${fmtDuration(nxt.s - now)} · ${fmtTime(nxt.s, 'HH:mm')}–${fmtTime(nxt.e, 'HH:mm')}" : nxt.s < today + 2 * 86400 ? "tomorrow · ${fmtTime(nxt.s, 'HH:mm')}" : fmtTime(nxt.s, "EEE d MMM · HH:mm")
+  let neSub = cur != null ? "ends in ${(cur.e - now < 3600 ? str(ceil((cur.e - now) / 60)) + 'm' : fmtDuration(ceil((cur.e - now) / 60) * 60))}" + (nxt != null && nxt.s < today + 86400 ? " · then ${fmtTime(nxt.s, 'HH:mm')}" : "") : nxt == null ? "" : nxt.s < today + 86400 ? "in ${(nxt.s - now < 3600 ? str(ceil((nxt.s - now) / 60)) + 'm' : fmtDuration(ceil((nxt.s - now) / 60) * 60))} · ${fmtTime(nxt.s, 'HH:mm')}–${fmtTime(nxt.e, 'HH:mm')}" : nxt.s < today + 2 * 86400 ? "tomorrow · ${fmtTime(nxt.s, 'HH:mm')}" : fmtTime(nxt.s, "EEE d MMM · HH:mm")
   let curPct = cur != null ? (now - cur.s) / max(cur.e - cur.s, 1) * 100 : 0
 
   // ---- the week strip ----------------------------------------------------
